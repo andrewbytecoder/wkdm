@@ -1,0 +1,57 @@
+# Root-level Wails config for "default" commands.
+#
+# This allows running `wails3 dev` from the repository root, while keeping the
+# actual desktop app sources under `desktop/`.
+#
+# If you update `info` or `fileAssociations`, update both this file and
+# `desktop/build/config.yml` (or migrate to a single source of truth later).
+version: '3'
+
+info:
+  companyName: "Kite"
+  productName: "Kite"
+  productIdentifier: "io.kite.desktop"
+  description: "Modern Kubernetes Desktop Dashboard"
+  copyright: "(c) 2026, Kite"
+  comments: "Kite desktop application"
+  version: "0.1.0"
+
+dev_mode:
+  # Point Wails at the actual desktop project.
+  root_path: ./desktop
+  log_level: trace
+  debounce: 1000
+  ignore:
+    dir:
+      - .git
+      - node_modules
+      - frontend
+      - bin
+      - ../ui/node_modules
+      - ../ui/dist
+      - ../internal/server/static
+    file:
+      - .DS_Store
+      - .gitignore
+      - .gitkeep
+    watched_extension:
+      - "*.go"
+      - "*.js"
+      - "*.ts"
+      - "*.css"
+      - "*.json"
+      - "*.html"
+    git_ignore: true
+  executes:
+    # NOTE: Wails v3 dev pipeline is task-driven. Without executes, dev will sit at
+    # "Refresh Starting..." and do nothing. These commands avoid shell-specific
+    # unix tools and rely on the repo's cross-platform task definitions.
+    - cmd: wails3 task common:build:webui
+      type: blocking
+    - cmd: wails3 build DEV=true
+      type: blocking
+    - cmd: wails3 task common:dev:all
+      type: primary
+
+fileAssociations: {}
+

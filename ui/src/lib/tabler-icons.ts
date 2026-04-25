@@ -1,0 +1,61 @@
+import {
+  IconArrowsHorizontal,
+  IconBell,
+  IconBox,
+  IconBoxMultiple,
+  IconClockHour4,
+  IconCode,
+  IconDatabase,
+  IconFileDatabase,
+  IconKey,
+  IconLoadBalancer,
+  IconLock,
+  IconMap,
+  IconNetwork,
+  IconPlayerPlay,
+  IconRocket,
+  IconRoute,
+  IconRouter,
+  IconServer2,
+  IconShield,
+  IconShieldCheck,
+  IconStack2,
+  IconStar,
+  IconTopologyBus,
+  IconUser,
+  IconUsers,
+} from '@tabler/icons-vue'
+import type { Component } from 'vue'
+
+const iconMap = {
+  IconBox,
+  IconRocket,
+  IconStack2,
+  IconTopologyBus,
+  IconPlayerPlay,
+  IconClockHour4,
+  IconRouter,
+  IconNetwork,
+  IconLoadBalancer,
+  IconRoute,
+  IconFileDatabase,
+  IconDatabase,
+  IconMap,
+  IconLock,
+  IconUser,
+  IconShield,
+  IconUsers,
+  IconShieldCheck,
+  IconKey,
+  IconBoxMultiple,
+  IconServer2,
+  IconBell,
+  IconCode,
+  IconArrowsHorizontal,
+  IconStar,
+} satisfies Record<string, Component>
+
+export function getSidebarIconComponent(iconName: string): Component {
+  return (iconMap as Record<string, Component>)[iconName] || IconBox
+}
+
