@@ -77,6 +77,8 @@
 
 默认以仓库根目录作为工作目录。
 
+桌面工具链要求 Go `1.26` 或更高版本，并固定使用 Wails `v3.1.0` 稳定版。`go.mod`、`desktop/frontend/package.json` 与发布 CI 中的 Wails 版本必须保持一致。
+
 - 安装依赖：`make deps`
 - 启动桌面开发环境：`make dev`
 - 构建桌面应用：`make build`

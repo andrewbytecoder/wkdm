@@ -46,23 +46,13 @@ tasks:
     cmds:
       - task: generate:syso
       - go build {{.BUILD_FLAGS}} -o "{{.BIN_DIR}}/{{.APP_NAME}}.exe"
-      - cmd: powershell -NoProfile -Command "$env:CGO_ENABLED='0'; $env:GOOS='windows'; $env:GOARCH='{{.ARCH | default ARCH}}'; go build {{.BUILD_FLAGS}} -o \"{{.BIN_DIR}}/{{.APP_NAME}}-updater.exe\" ../cmd/updater"
-        platforms: [windows]
-      - cmd: env CGO_ENABLED=0 GOOS=windows GOARCH='{{.ARCH | default ARCH}}' go build {{.BUILD_FLAGS}} -o "{{.BIN_DIR}}/{{.APP_NAME}}-updater.exe" ../cmd/updater
-        platforms: [linux, darwin]
+      - go build {{.BUILD_FLAGS}} -o "{{.BIN_DIR}}/{{.APP_NAME}}-updater.exe" ../cmd/updater
       - cmd: powershell Remove-item *.syso
         platforms: [windows]
       - cmd: rm -f *.syso
         platforms: [linux, darwin]
     vars:
-      VERSION_LDFLAGS:
-        sh: |
-          for script in scripts/release/go_ldflags.sh ../scripts/release/go_ldflags.sh ../../scripts/release/go_ldflags.sh ../../../scripts/release/go_ldflags.sh; do
-            if [ -f "$script" ]; then
-              bash "$script"
-              exit 0
-            fi
-          done
+      VERSION_LDFLAGS: '{{if .KITE_VERSION}}-X github.com/andrewbytecoder/wkdm/pkg/version/Version={{.KITE_VERSION}}{{end}}{{if .KITE_BUILD_DATE}} -X github.com/andrewbytecoder/wkdm/pkg/version/BuildDate={{.KITE_BUILD_DATE}}{{end}}{{if .KITE_COMMIT_ID}} -X github.com/andrewbytecoder/wkdm/pkg/version/CommitID={{.KITE_COMMIT_ID}}{{end}}'
       BUILD_FLAGS: '{{if eq .DEV "true"}}{{if .EXTRA_TAGS}}-tags {{.EXTRA_TAGS}} {{end}}-buildvcs=false -gcflags=all="-l"{{else}}-tags production{{if .EXTRA_TAGS}},{{.EXTRA_TAGS}}{{end}} -trimpath -buildvcs=false -ldflags="-w -s -H windowsgui{{if .VERSION_LDFLAGS}} {{.VERSION_LDFLAGS}}{{end}}"{{end}}'
       BINDINGS_FLAGS: '{{if eq .DEV "true"}}{{if .EXTRA_TAGS}}-tags {{.EXTRA_TAGS}} {{end}}-buildvcs=false{{else}}-tags production{{if .EXTRA_TAGS}},{{.EXTRA_TAGS}}{{end}} -buildvcs=false{{end}}'
     env:

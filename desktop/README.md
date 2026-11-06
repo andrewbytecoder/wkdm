@@ -2,6 +2,8 @@
 
 这是基于 Wails v3 的桌面端子工程。
 
+当前桌面工具链固定为 Wails `v3.1.0` 稳定版，并要求 Go `1.26` 或更高版本。Go 模块、前端 runtime 和发布 CI 使用相同的 Wails 版本，避免宿主与前端桥接协议不一致。
+
 当前实现状态：
 
 - 已接入现有 Kite 后端
@@ -24,6 +26,12 @@ make dev
 
 ```bash
 make dev WAILS3=/path/to/wails3
+```
+
+安装仓库固定版本：
+
+```bash
+go install github.com/wailsapp/wails/v3/cmd/wails3@v3.1.0
 ```
 
 或者在 `desktop/` 目录里直接运行：

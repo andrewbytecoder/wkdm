@@ -11,6 +11,7 @@ DESKTOP_FRONTEND_INSTALL_STAMP := $(DESKTOP_FRONTEND_DIR)/node_modules/.install-
 LOCALBIN ?= $(shell pwd)/bin
 WAILS3_DEFAULT := $(or $(shell command -v wails3 2>/dev/null),$(shell find "$$HOME/.gvm/pkgsets" -path '*/bin/wails3' -type f -print -quit 2>/dev/null),wails3)
 WAILS3 ?= $(WAILS3_DEFAULT)
+WAILS3_VERSION ?= v3.1.0
 GOLANGCI_LINT := $(or $(shell command -v golangci-lint 2>/dev/null),$(LOCALBIN)/golangci-lint)
 DESKTOP_DEV_PORT ?= 9245
 UI_SOURCES := $(shell find $(UI_DIR)/src -type f \( -name '*.ts' -o -name '*.css' \)) \
@@ -52,7 +53,7 @@ deps: $(UI_INSTALL_STAMP) $(DESKTOP_FRONTEND_INSTALL_STAMP) ## Install desktop a
 
 wails3-check: ## Ensure the Wails v3 CLI is available
 	@command -v $(WAILS3) >/dev/null 2>&1 || { \
-		echo "wails3 not found. Install it with: go install github.com/wailsapp/wails/v3/cmd/wails3@<version>"; \
+		echo "wails3 not found. Install it with: go install github.com/wailsapp/wails/v3/cmd/wails3@$(WAILS3_VERSION)"; \
 		exit 1; \
 	}
 
